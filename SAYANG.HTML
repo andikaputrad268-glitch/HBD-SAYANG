@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Sayang! 💖</title>
+  <meta name="description" content="Website ucapan ulang tahun romantis untuk pacar—customizable, dengan countdown, galeri, musik, confetti, dan buku tamu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1021;
+      --fg: #eaeaf7;
+      --muted: #b9b9d0;
+      --pink: #ff6fa9;
+      --rose: #ff4d6d;
+      --violet: #7c5cff;
+      --card: #ee5db6;
+      --glass: rgba(233, 58, 160, 0.671);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body{
+      margin:0; font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--fg); background: radial-gradient(1200px 800px at 70% -10%, #1f1b3a 0%, #0b1021 60%), radial-gradient(800px 600px at -10% 80%, #1a2348 0%, #0b1021 70%), var(--bg);
+      overflow-x:hidden;
+    }
+    a { color: var(--pink) }
+    .container{ max-width:1080px; margin:0 auto; padding: 24px }
+    header{
+      position: relative; display:grid; place-items:center; padding: 96px 24px 72px; text-align:center; overflow:hidden;
+    }
+    .hero-card{
+      backdrop-filter: blur(12px); background: var(--glass); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); padding: 28px 28px; box-shadow: var(--shadow);
+    }
+    h1{
+      font-family: "Great Vibes", cursive; font-size: clamp(44px, 7vw, 84px); line-height:1.1; margin: 10px 0 6px; color:#fff
+    }
+    .subtitle{ color: var(--muted); font-weight: 400 }
+    .chips{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px }
+    .chip{ background: linear-gradient(90deg, rgba(255,111,169,.18), rgba(124,92,255,.18)); color:#fff; border:1px solid rgba(255,255,255,.15); padding:8px 12px; border-radius: 999px; font-size:14px }
+
+    .grid{ display:grid; gap:20px }
+    @media(min-width: 900px){ .grid-3{ grid-template-columns: repeat(3, 1fr) } }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden
+    }
+    .card-inner{ padding: 22px }
+    .title{ font-weight:700; font-size: 22px; margin:0 0 8px }
+    .muted{ color: var(--muted) }
+
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 18px; border-radius:14px; font-weight:600; transition:.2s transform ease, .2s filter ease; box-shadow: var(--shadow);
+      background: linear-gradient(100deg, var(--pink), var(--violet)); color:#fff
+    }
+    .btn:hover{ transform: translateY(-2px) }
+    .btn.secondary{ background: transparent; border:1px solid rgba(255,255,255,.2) }
+
+    .countdown{ display:flex; gap:14px; justify-content:center; margin:18px 0 0 }
+    .pill{ background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); padding:10px 12px; border-radius: 14px; min-width:80px }
+    .pill b{ display:block; font-size: 24px }
+
+    .heart{
+      width: 160px; height: 160px; filter: drop-shadow(0 10px 25px rgba(255,77,109,.35));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-10px) } }
+
+    /* Gallery */
+    .gallery{ display:grid; gap:12px; grid-template-columns: repeat(2, 1fr) }
+    @media(min-width: 700px){ .gallery{ grid-template-columns: repeat(4,1fr) } }
+    .gallery img{ width:100%; height: 180px; object-fit: cover; border-radius: 14px; border:1px solid rgba(255,255,255,.14) }
+
+    /* Timeline */
+    .timeline{ position:relative; margin: 14px 0 }
+    .timeline::before{ content:""; position:absolute; left: 18px; top: 0; bottom:0; width:2px; background: linear-gradient(180deg, var(--pink), transparent) }
+    .event{ position:relative; margin-left: 52px; margin-bottom: 18px; padding:16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 14px }
+    .event::before{ content:""; position:absolute; left:-36px; top:16px; width:14px; height:14px; border-radius:50%; background: var(--rose); box-shadow:0 0 0 3px rgba(255,77,109,.25) }
+
+    footer{ text-align:center; color: var(--muted); padding: 40px 12px }
+
+    /* Surprise modal */
+    .modal{ position: fixed; inset:0; display:none; place-items:center; background: rgba(0,0,0,.6); z-index: 50 }
+    .modal.active{ display:grid }
+    .modal-card{ background: var(--card); border:1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: 24px; max-width: 560px; margin: 16px }
+
+    /* Audio bubble */
+    .audio{ display:flex; align-items:center; gap:10px; justify-content:center; margin-top: 16px }
+    .wave{ display:inline-block; width:6px; height:16px; background: linear-gradient(var(--pink), var(--violet)); border-radius:999px; animation: bounce 1.2s ease-in-out infinite; }
+    .wave:nth-child(2){ animation-delay:.15s }
+    .wave:nth-child(3){ animation-delay:.3s }
+    @keyframes bounce{ 0%,100%{ transform: scaleY(.4) } 50%{ transform: scaleY(1.1) } }
+
+    /* Guestbook */
+    .guestbook{ margin-top: 8px }
+    .guest{ padding:10px 12px; background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius: 12px; margin: 8px 0 }
+
+    /* Floating confetti canvas */
+    canvas#confetti{ position: fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index: 40 }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <header class="container">
+    <div class="hero-card">
+      <svg class="heart" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ff6fa9"/>
+            <stop offset="100%" stop-color="#7c5cff"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#g)" d="M50 84C35 70 9 53 9 31c0-10 8-18 18-18 8 0 15 5 18 12 3-7 10-12 18-12 10 0 18 8 18 18 0 22-26 39-31 53z"/>
+      </svg>
+      <h1 id="headline">Happy Birthday, <span id="partnerNameSpan">Sayang</span>! 🎂</h1>
+      <p class="subtitle" id="tagline">Semoga harimu seindah senyummu dan sepanjang tahun ini dipenuhi hal-hal manis. 💫</p>
+      <div class="chips">
+        <span class="chip">#Birthday</span>
+        <span class="chip">#ForMyLove</span>
+        <span class="chip">#ForeverUs</span>
+      </div>
+      <div class="audio">
+        <button class="btn secondary" id="playBtn">▶️ Putar Musik</button>
+        <div aria-hidden="true" id="waves" style="display:none">
+          <span class="wave"></span><span class="wave"></span><span class="wave"></span>
+        </div>
+        <audio id="bgm" preload="auto">
+          <!-- Ganti src dengan file mp3 favorit kalian (pastikan file berada satu folder) -->
+          <source src="tiktok_1q3WsQEO.mp3" type="audio/mpeg"/>
+        </audio>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="pill"><b id="d">0</b><small>Hari</small></div>
+        <div class="pill"><b id="h">0</b><small>Jam</small></div>
+        <div class="pill"><b id="m">0</b><small>Menit</small></div>
+        <div class="pill"><b id="s">0</b><small>Detik</small></div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn" id="openSurprise">🎁 Buka Kejutan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-inner">
+        <h2 class="title">Dear <span id="dearName">Sayang</span>,</h2>
+        <p class="muted" id="letter">
+          Selamat ulang tahun! Terima kasih sudah jadi rumah paling nyaman buat aku. Di setiap detik yang lewat,
+          aku selalu berharap kamu dikelilingi cinta, dan tawa yang tidak ada habisnya.
+          Semoga semua mimpimu satu-satu jadi nyata. I love you, today and every day. 🤍
+        </p>
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-top:20px">
+      <div class="card">
+        <div class="card-inner">
+          <h3 class="title">Galeri Kenangan</h3>
+          <p class="muted">Pap dari bidadari tercinta AHAHAHAH (pls temennya pacar aku kalo liat ini jgn bikin pacar aku malu ya).</p>
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <h3 class="title">Timeline Kita</h3>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <h3 class="title">Buku Tamu</h3>
+          <p class="muted">Tinggalkan ucapan buat <span id="guestbookName">Sayang</span> ya!</p>
+          <form id="guestForm">
+            <input id="guestInput" required placeholder="Tulis ucapan singkat" style="width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); color:#fff"/>
+            <div style="display:flex; gap:10px; margin-top:10px">
+              <button class="btn" type="submit">Kirim</button>
+              <button class="btn secondary" type="button" id="clearGuest">Bersihkan</button>
+            </div>
+          </form>
+          <div class="guestbook" id="guestbook"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-inner">
+        <h3 class="title">Catatan Cinta</h3>
+        <p class="muted">Kutipan/kode rahasia kecil buat kamu 💌</p>
+        <div id="notes" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:12px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Dibuat dengan ❤ oleh <span id="author">Kamu</span>. Semoga harimu bahagia.
+  </footer>
+
+  <!-- Surprise Modal -->
+  <div class="modal" id="surpriseModal" role="dialog" aria-modal="true" aria-label="Kejutan">
+    <div class="modal-card">
+      <h3 class="title" style="margin-top:0">🎉 Happy Birthday!</h3>
+      <p class="muted" id="surpriseText">Ini ada pesan spesial untukmu… Klik confetti sebanyak-banyaknya! 😆</p>
+      <div style="margin-top:14px; display:flex; gap:10px; justify-content:flex-end">
+        <button class="btn secondary" id="closeModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/************************************
+ * 1) GANTI DATA DI SINI (MUDAH!)   *
+ ************************************/
+const DATA = {
+  partnerName: "Baby",                 // Nama pacar
+  authorName: "Andika",                 // Namamu (footer)
+  birthdayDate: "2025-09-01T00:00:00", // Tanggal Ulang Tahun (format ISO: YYYY-MM-DDTHH:MM:SS)
+  heroTagline: "Semoga tahun ini jadi yang paling manis buat kita berdua.",
+  letter: `Happy Birthday, my love ❤️
+May you always be blessed with a long life, good health, and smooth paths in everything you do. I’m truly grateful and so happy that our paths crossed, and even more grateful that I get to be a part of your life. You’ve brought so much light, joy, and meaning into my days, and I can’t imagine life without you in it. I hope this year brings you closer to every dream you’ve ever wished for, and that we’ll continue to walk through life side by side, hand in hand, no matter where the road takes us. I’m so lucky to call you mine. 💖`,
+  surprise: "Hey Cantik👋. Selamat ulang tahun ya sayang, wish u all the best. I Love You 😘",
+  photos: [
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178736906731600/IMG-20250615-WA0011.jpg?ex=689de22d&is=689c90ad&hm=5d29e476149c6d31be6ace3f13ab0c317bbd8a8a0b95ba3cd35ecd7ac79b8d0a&=&format=webp&width=1141&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178737179230309/IMG-20250710-WA0018.jpg?ex=689de22d&is=689c90ad&hm=0f8df3a06dcea73dd51b31ec0b4610a0e02e9018e73b302be690e58fe308da80&=&format=webp&width=642&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178737460252814/IMG-20250621-WA0026.jpg?ex=689de22d&is=689c90ad&hm=8be81390eac800c8d34f2634805de03241a12a2eaa6db5c06c2f2dc63b3ec609&=&format=webp&width=1141&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178737674289162/IMG-20250518-WA0014.jpg?ex=689de22e&is=689c90ae&hm=9823207ac992c0cca4ce327fa9dadc292a25094b7c9b22d97cc588a87e773959&=&format=webp&width=481&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178737946787903/webcam-toy-photo7.jpg?ex=689de22e&is=689c90ae&hm=a3e67066284af36925feb8a8ac7e93738b92de44d10ab4513eaedb5d14f4b0c9&=&format=webp",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405178738274205899/IMG-20250503-WA0005.jpg?ex=689de22e&is=689c90ae&hm=3c30d2e346a63462073939e3fdf91bdd371ecd422e76a45185b8c0f7845dba57&=&format=webp&width=481&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405179275828793435/IMG-20250624-WA0032.jpg?ex=689de2ae&is=689c912e&hm=68d6b3c7874685723bbc1d95fb7f6b98021810c59c3cd1a9faf8b1a1ab946c1a&=&format=webp&width=481&height=856",
+    "https://media.discordapp.net/attachments/1193233961187553300/1405179276172595361/IMG-20250608-WA0009.jpg?ex=689de2ae&is=689c912e&hm=b8f8ffd04ca0d6746f3d0c1f4f4eef444a75ea1a1b9b705811f90b6264ebfbf6&=&format=webp&width=1141&height=856"
+  ],
+  timeline: [
+    { date: "2025-6-6", text: "Kamu on cam sambil dadah-dadah AHAHA." },
+    { date: "2025-3-21", text: "Kenal sama gen alpha kesayangan aku." },
+    { date: "2025-6-7", text: "Memberanikan diri buat nembak kamu wlee alias hari kita jadian." },
+    { date: "2025-8-14", text: "Gen Alpha tersayang aku ulang tahun yang ke 14 tahun <3." }
+  ],
+  notes: [
+    "Jaga Kesehatan kamu.",
+    "Jangan sampe telat mamam.",
+    "Aku Sayang kamu bayi",
+    "Aku pilih kamu, setiap hari."
+  ]
+};
+
+/************************************
+ * 2) INISIALISASI KONTEN           *
+ ************************************/
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+function initContent(){
+  // Names & text
+  $("#partnerNameSpan").textContent = DATA.partnerName;
+  $("#dearName").textContent = DATA.partnerName;
+  $("#guestbookName").textContent = DATA.partnerName;
+  $("#author").textContent = DATA.authorName;
+  if(DATA.heroTagline) $("#tagline").textContent = DATA.heroTagline;
+  if(DATA.letter) $("#letter").textContent = DATA.letter;
+
+  // Gallery
+  const g = $("#gallery");
+  g.innerHTML = "";
+  DATA.photos.forEach(src => {
+    const img = new Image();
+    img.loading = "lazy"; img.src = src; img.alt = "Photo"; g.appendChild(img);
+  });
+
+  // Timeline
+  const t = $("#timeline");
+  t.innerHTML = "";
+  DATA.timeline
+    .sort((a,b)=> new Date(a.date) - new Date(b.date))
+    .forEach(item => {
+      const div = document.createElement("div");
+      div.className = "event";
+      const date = new Date(item.date).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+      div.innerHTML = `<strong>${date}</strong><br><span class="muted">${item.text}</span>`;
+      t.appendChild(div);
+    });
+
+  // Notes
+  const n = $("#notes");
+  n.innerHTML = "";
+  DATA.notes.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<div class="card-inner">💌 ${x}</div>`;
+    n.appendChild(d);
+  });
+}
+
+/************************************
+ * 3) COUNTDOWN                     *
+ ************************************/
+let target = Date.now();
+function tick(){
+  const now = Date.now();
+  let diff = Math.max(0, target - now);
+  const d = Math.floor(diff / (1000*60*60*24)); diff -= d*24*60*60*1000;
+  const h = Math.floor(diff / (1000*60*60)); diff -= h*60*60*1000;
+  const m = Math.floor(diff / (1000*60)); diff -= m*60*1000;
+  const s = Math.floor(diff / 1000);
+  $("#d").textContent = d; $("#h").textContent = h.toString().padStart(2,'0');
+  $("#m").textContent = m.toString().padStart(2,'0'); $("#s").textContent = s.toString().padStart(2,'0');
+}
+setInterval(tick, 1000); tick();
+
+/************************************
+ * 4) BGM (musik latar)             *
+ ************************************/
+const bgm = $("#bgm");
+$("#playBtn").addEventListener('click', async () =>{
+  try{
+    if(bgm.paused){ await bgm.play(); $("#playBtn").textContent = "⏸️ Jeda Musik"; $("#waves").style.display='inline-block'; }
+    else { bgm.pause(); $("#playBtn").textContent = "▶️ Putar Musik"; $("#waves").style.display='none'; }
+  }catch(e){ alert('Gagal memutar musik. Pastikan file music.mp3 tersedia.'); }
+});
+
+/************************************
+ * 5) SURPRISE + CONFETTI           *
+ ************************************/
+const modal = $("#surpriseModal");
+$("#openSurprise").addEventListener('click', ()=>{ modal.classList.add('active'); burst(180); $("#surpriseText").textContent = DATA.surprise; });
+$("#closeModal").addEventListener('click', ()=> modal.classList.remove('active'));
+
+// Confetti minimal vanilla
+const c = $("#confetti"); const ctx = c.getContext('2d');
+let confs = []; function resize(){ c.width = innerWidth; c.height = innerHeight }
+addEventListener('resize', resize); resize();
+function Conf(){
+  this.x = Math.random()*c.width; this.y = -10; this.r = 6+Math.random()*10; this.a = Math.random()*Math.PI*2;
+  this.vx = -2 + Math.random()*4; this.vy = 2 + Math.random()*3; this.va = .02 + Math.random()*.05;
+  const colors = ['#ff6fa9','#ff4d6d','#ffd166','#7c5cff','#4cc9f0'];
+  this.color = colors[(Math.random()*colors.length)|0];
+}
+function burst(n=120){ for(let i=0;i<n;i++) confs.push(new Conf()) }
+addEventListener('click', e=>{ if(modal.classList.contains('active')) burst(26) });
+function step(){
+  ctx.clearRect(0,0,c.width,c.height);
+  confs.forEach((p,i)=>{
+    p.x += p.vx; p.y += p.vy; p.a += p.va; p.vy += .02; // gravity
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+    ctx.fillStyle = p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);
+    ctx.restore();
+    if(p.y > c.height + 20) confs.splice(i,1);
+  });
+  requestAnimationFrame(step);
+} step();
+
+/************************************
+ * 6) GUESTBOOK (localStorage)      *
+ ************************************/
+const KEY = 'guestbook-bday-v1';
+function loadGuest(){ try{ return JSON.parse(localStorage.getItem(KEY))||[] }catch(e){ return [] } }
+function saveGuest(arr){ localStorage.setItem(KEY, JSON.stringify(arr)) }
+function renderGuest(){
+  const list = loadGuest(); const wrap = $("#guestbook"); wrap.innerHTML = '';
+  list.forEach(t=>{ const d=document.createElement('div'); d.className='guest'; d.textContent=t; wrap.appendChild(d) });
+}
+$("#guestForm").addEventListener('submit', e=>{
+  e.preventDefault(); const v = $("#guestInput").value.trim(); if(!v) return;
+  const list = loadGuest(); list.push(v); saveGuest(list); $("#guestInput").value=''; renderGuest(); burst(20);
+});
+$("#clearGuest").addEventListener('click', ()=>{ if(confirm('Hapus semua ucapan?')){ saveGuest([]); renderGuest(); } });
+
+/************************************
+ * 7) START                         *
+ ************************************/
+initContent(); renderGuest();
+</script>
+</body>
+</html>
